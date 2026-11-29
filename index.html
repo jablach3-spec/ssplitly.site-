@@ -1606,6 +1606,20 @@ body.app-dark .cvs-pill.red{background:#3f1d24;border-color:#7f1d1d;color:#fca5a
 .cvs-seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 8px;font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap}
 .cvs-seg button.on{background:var(--surface);color:var(--primary);box-shadow:0 1px 4px #0f172a1a}
 .cvs-list{display:flex;flex-direction:column;gap:6px}
+.cvs-vers .cvs-ver{display:flex;gap:6px;align-items:stretch}
+.cvs-vers .cvs-ver>button[data-verpick]{flex:1;min-width:0}
+.cvs-vers .cvs-ver>button[data-verpick] span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.cvs-vers em{font-style:normal;font-weight:600;color:var(--primary);font-size:11.5px}
+.cvs-ver-act{flex:0 0 40px;border:1px solid var(--border);background:var(--surface-2);border-radius:12px;color:var(--text-muted);display:grid;place-items:center}
+.cvs-ver-act:hover{color:var(--primary);border-color:var(--primary)}
+.cvs-ver-act[data-verdel]:hover{color:#ef4444;border-color:#ef4444}
+.cvs-ver-new{display:flex;gap:6px;margin-top:14px}
+.cvs-ver-new input{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:12px;padding:10px 12px;font:600 13px var(--font,Inter),sans-serif}
+.cvs-ver-new button,.cvs-ver-io button{border:0;border-radius:12px;padding:10px 14px;background:var(--grad-primary);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.cvs-ver-io{display:flex;gap:6px;margin-top:10px}
+.cvs-ver-io button{flex:1;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+#cvsVerLbl{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+
 .cvs-list button{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:10px 12px;text-align:left;font-weight:700;font-size:13px}
 .cvs-list button small{display:block;font-weight:500;color:var(--text-muted);font-size:11.5px}
 .cvs-list button.on{border-color:var(--primary);background:var(--cvs-soft)}
@@ -2363,6 +2377,8 @@ html.ss-guest #ssgCvsChip svg{width:16px;height:16px}
                     <div class="form-group"><label>Total Experience (Years)</label><input type="number" id="portfolioTotalExperience" min="0" step="0.5" placeholder="Auto"></div>
                 </div>
                 <div class="form-group"><label>Finished Projects</label><input type="number" id="portfolioFinishedProjects" min="0" placeholder="Auto"></div>
+                <div class="form-group"><label>Portfolio Title <small style="font-weight:500;opacity:.75">(optional – shown on your website instead of the CV title)</small></label><input type="text" id="portfolioHeadline" maxlength="160" placeholder="Leave empty to use your CV title"></div>
+                <div class="form-group"><label>Portfolio About <small style="font-weight:500;opacity:.75">(optional – shown on your website instead of the CV summary)</small></label><textarea id="portfolioAbout" rows="5" maxlength="2000" placeholder="Leave empty to use your CV summary"></textarea></div>
                 <hr>
                 <div class="section-title"><i class="fas fa-folder-open"></i> Projects <span class="count-badge" id="projectCountBadge">0</span></div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -3065,6 +3081,8 @@ async function saveToFirebase() {
         portfolioTotalProjects: document.getElementById('portfolioTotalProjects')?.value || '',
         portfolioTotalExperience: document.getElementById('portfolioTotalExperience')?.value || '',
         portfolioFinishedProjects: document.getElementById('portfolioFinishedProjects')?.value || '',
+        portfolioHeadline: document.getElementById('portfolioHeadline')?.value || '',
+        portfolioAbout: document.getElementById('portfolioAbout')?.value || '',
         experiences: [], educations: [], projects: []
     };
     document.querySelectorAll('#experienceContainer .entry-card').forEach(c => {
@@ -3160,6 +3178,8 @@ async function loadFromFirebase() {
         if (d.portfolioTotalProjects !== undefined) document.getElementById('portfolioTotalProjects').value = d.portfolioTotalProjects;
         if (d.portfolioTotalExperience !== undefined) document.getElementById('portfolioTotalExperience').value = d.portfolioTotalExperience;
         if (d.portfolioFinishedProjects !== undefined) document.getElementById('portfolioFinishedProjects').value = d.portfolioFinishedProjects;
+        if (document.getElementById('portfolioHeadline')) document.getElementById('portfolioHeadline').value = d.portfolioHeadline || '';
+        if (document.getElementById('portfolioAbout')) document.getElementById('portfolioAbout').value = d.portfolioAbout || '';
 
         const expC = document.getElementById('experienceContainer');
         expC.innerHTML = ''; window.expCounter = 0;
@@ -3230,6 +3250,8 @@ function applyRemoteData(d) {
     if (d.portfolioTotalProjects !== undefined) document.getElementById('portfolioTotalProjects').value = d.portfolioTotalProjects;
     if (d.portfolioTotalExperience !== undefined) document.getElementById('portfolioTotalExperience').value = d.portfolioTotalExperience;
     if (d.portfolioFinishedProjects !== undefined) document.getElementById('portfolioFinishedProjects').value = d.portfolioFinishedProjects;
+    if (d.portfolioHeadline !== undefined && document.getElementById('portfolioHeadline')) document.getElementById('portfolioHeadline').value = d.portfolioHeadline;
+    if (d.portfolioAbout !== undefined && document.getElementById('portfolioAbout')) document.getElementById('portfolioAbout').value = d.portfolioAbout;
 
     if (d.projects && Array.isArray(d.projects)) {
         const projC = document.getElementById('projectContainer');
@@ -3300,6 +3322,8 @@ function resetBuilderState() {
     document.getElementById('portfolioTotalProjects').value = '';
     document.getElementById('portfolioTotalExperience').value = '';
     document.getElementById('portfolioFinishedProjects').value = '';
+    if (document.getElementById('portfolioHeadline')) document.getElementById('portfolioHeadline').value = '';
+    if (document.getElementById('portfolioAbout')) document.getElementById('portfolioAbout').value = '';
     document.getElementById('showLinkedIn').checked = true;
     document.getElementById('showBehance').checked = true;
     document.getElementById('showInstagram').checked = true;
@@ -4288,9 +4312,9 @@ function getProjectsData() {
 
 function buildShareData() {
     return {
-        name: document.getElementById('fullName').value, title: document.getElementById('profTitle').value,
+        name: document.getElementById('fullName').value, title: (document.getElementById('portfolioHeadline')?.value || '').trim() || document.getElementById('profTitle').value,
         email: document.getElementById('email').value, phone: document.getElementById('phone').value,
-        location: document.getElementById('location').value, about: document.getElementById('aboutInput').value,
+        location: document.getElementById('location').value, about: (document.getElementById('portfolioAbout')?.value || '').trim() || document.getElementById('aboutInput').value,
         linkedin: document.getElementById('linkedinUrl').value, behance: document.getElementById('behanceUrl').value,
         instagram: document.getElementById('instagramUrl').value, whatsapp: document.getElementById('whatsappUrl').value,
         showLinkedIn: document.getElementById('showLinkedIn').checked, showBehance: document.getElementById('showBehance').checked,
@@ -4695,7 +4719,7 @@ document.addEventListener('input', function(e) {
     // File selection is saved only after upload succeeds.
     if(e.target.type==='file')return;
     const id = e.target.id;
-    if (id === 'portfolioTotalProjects' || id === 'portfolioTotalExperience' || id === 'portfolioFinishedProjects') {
+    if (id === 'portfolioTotalProjects' || id === 'portfolioTotalExperience' || id === 'portfolioFinishedProjects' || id === 'portfolioHeadline' || id === 'portfolioAbout') {
         saveToFirebaseDebounced(900);
         if (activeTab === 'portfolio') renderPortfolioDebounced(800);
     }
@@ -8236,12 +8260,13 @@ function toastMsg(m,btn,fn){tst.innerHTML=`<span>${esc(m)}</span>${btn?`<button>
 function renderPanel(soft){const el=$('cvsPanel');if(!el||!doc)return;
  document.querySelectorAll('#cvStudio [data-panel]').forEach(b=>b.classList.toggle('on',b.dataset.panel===panel&&panelOpen));
  updScore();if(soft&&panel!=='analyze'&&panel!=='arrange')return;
- const head=$('cvsCardTitle');if(head)head.textContent={add:'Add section',arrange:'Rearrange sections',analyze:'Content analyzer',layout:'Layout',fonts:'Fonts',themes:'Themes',prefs:'Preferences'}[panel]||'';
+ const head=$('cvsCardTitle');if(head)head.textContent={versions:'CV versions',add:'Add section',arrange:'Rearrange sections',analyze:'Content analyzer',layout:'Layout',fonts:'Fonts',themes:'Themes',prefs:'Preferences'}[panel]||'';
  const s=doc.style;const nm=formVal('fullName').trim()||'Your Name';
  const acc=(id,title,body,small)=>`<div class="cvs-acc${openAcc[panel]===id?' open':''}" data-acc="${id}"><button data-acct="${id}">${title}${small?`<small>${small}</small>`:''}<i class="fas fa-chevron-left"></i></button><div class="cvs-acc-body">${body}</div></div>`;
  const seg=(key,items)=>`<div class="cvs-seg">${items.map(([v,l])=>`<button data-st="${key}" data-v="${v}" class="${String(s[key])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
  const rng=(key,min,max,step,unit,dis)=>`<div class="cvs-range"><span>Min</span><input type="range" data-st="${key}" min="${min}" max="${max}" step="${step}" value="${s[key]}" ${dis?'disabled':''}><span>Max</span><output>${s[key]}${unit}</output></div>`;
  const sw=(key,l)=>`<div class="cvs-row"><label>${l}</label><span class="cvs-switch"><input type="checkbox" data-st="${key}" ${s[key]?'checked':''}><span></span></span></div>`;
+ if(panel==='versions'){el.innerHTML=versionsPanelHTML();return;}
  if(panel==='add'){const have=new Set(doc.sections.map(x=>x.type));el.innerHTML=`<p class="hint">Tap a section to add it. Then type directly on the CV page.</p><div class="cvs-addgrid">${Object.entries(T).map(([k,t])=>`<button data-add="${k}"><i class="fas ${t.icon}"></i><b>${t.label}</b><small>${t.info}</small>${have.has(k)?'<span class="cvs-have">✓ On your CV</span>':''}</button>`).join('')}</div>`;return;}
  if(panel==='arrange'){const two=['modern','sidebar'].includes(s.layout);const item=x=>`<div class="cvs-arr-item" draggable="true" data-arr="${x.id}"><i class="fas fa-grip-vertical"></i><i class="fas ${T[x.type].icon}" style="color:var(--primary)"></i><span>${esc(x.title)}</span><button data-arrm="-1" title="Up"><i class="fas fa-arrow-up"></i></button><button data-arrm="1" title="Down"><i class="fas fa-arrow-down"></i></button>${two?`<button data-arrc title="Other column"><i class="fas fa-right-left"></i></button>`:''}<button data-arrd title="Delete"><i class="fas fa-trash"></i></button></div>`;
   el.innerHTML=`<p class="hint">Drag sections or use the arrows.${two?' ⇄ moves a section to the other column.':''}</p>${two?`<div class="cvs-arr-col">Main column</div><div class="cvs-arr" data-col="main">${doc.sections.filter(x=>x.col!=='side').map(item).join('')}</div><div class="cvs-arr-col">Side column</div><div class="cvs-arr" data-col="side">${doc.sections.filter(x=>x.col==='side').map(item).join('')}</div>`:`<div class="cvs-arr" data-col="main">${doc.sections.map(item).join('')}</div>`}`;return;}
@@ -8316,15 +8341,63 @@ function exportPDF(){if(!doc)return;const w=window.open('','_blank');if(!w){toas
  @media print{html,body{background:#fff}.bar{display:none}.sheets{padding:0;gap:0;display:block;zoom:1!important}.cvs-page{box-shadow:none;break-after:page;page-break-after:always}.cvs-page:last-child{break-after:auto;page-break-after:auto}}</style></head><body><div class="bar"><span>Choose <b>Save as PDF</b> in the print window.</span><button onclick="print()">Download PDF</button></div><div class="sheets">${pages.join('')}</div><script>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{if(!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))setTimeout(()=>print(),400)});<\/script></body></html>`);
  w.document.close();}
 
+
+/* ---------- CV versions (separate CVs for different jobs) ---------- */
+let versions=null,snapVer=null;
+const verFile=document.createElement('input');verFile.type='file';verFile.accept='.json,application/json';verFile.hidden=true;document.body.append(verFile);
+verFile.addEventListener('change',()=>{const f=verFile.files?.[0];verFile.value='';if(f)importVersions(f);});
+function parseVer(j){try{const v=j?JSON.parse(j):null;if(v&&Array.isArray(v.list)){v.list=v.list.filter(x=>x&&x.id&&typeof x.doc==='string');if(!v.list.length)return null;if(!v.list.some(x=>x.id===v.active))v.active=v.list[0].id;return v;}}catch{}return null;}
+function activeVer(){return versions?versions.list.find(x=>x.id===versions.active)||null:null;}
+function verLbl(){const l=$('cvsVerLbl');if(!l)return;const a=activeVer();l.textContent=a?a.name:'Versions';}
+function storeActive(){const a=activeVer();if(a&&doc){a.doc=JSON.stringify(doc);a.title=formVal('profTitle');}}
+function ensureVersions(){if(versions||!doc)return;const id='v'+uid();versions={active:id,list:[{id,name:'Main CV',title:formVal('profTitle'),doc:JSON.stringify(doc)}]};}
+function saveSoon(){if(typeof saveToFirebaseDebounced==='function')saveToFirebaseDebounced(300);}
+function uniqName(n){n=String(n||'').trim().slice(0,40)||'Version';if(!versions)return n;let k=n,i=2;while(versions.list.some(x=>x.name.toLowerCase()===k.toLowerCase()))k=`${n} (${i++})`;return k;}
+function loadVersion(v){let p=null;try{p=JSON.parse(v.doc);}catch{}if(!p)return false;
+ doc=normDoc(p);if(typeof v.title==='string')setForm('profTitle',v.title);
+ lastSyncedExp='';lastSyncedEdu='';lastSyncedSoft='';selSid=null;selEntry=null;
+ syncToForm();hist=[];future=[];pushHist(true);loadFonts().then(()=>{if(on)render();});verLbl();return true;}
+function pickVersion(id){if(!versions||!doc||id===versions.active)return;storeActive();const t=versions.list.find(x=>x.id===id);if(!t)return;
+ versions.active=id;if(loadVersion(t)){renderPanel();saveSoon();toastMsg(`Switched to "${t.name}"`);}}
+function addVersion(name){if(!doc)return;ensureVersions();storeActive();const id='v'+uid();
+ versions.list.push({id,name:uniqName(name||('Version '+(versions.list.length+1))),title:formVal('profTitle'),doc:JSON.stringify(doc)});
+ versions.active=id;verLbl();renderPanel();saveSoon();toastMsg('New version created — now edit it for that job');}
+function renameVersion(id){const v=versions?.list.find(x=>x.id===id);if(!v)return;const n=prompt('Version name',v.name);if(n==null||!n.trim())return;
+ const old=v.name;v.name='';v.name=uniqName(n)||old;verLbl();renderPanel();saveSoon();}
+function deleteVersion(id){if(!versions||versions.list.length<2)return;const v=versions.list.find(x=>x.id===id);if(!v)return;
+ if(!confirm(`Delete the CV version "${v.name}"? This cannot be undone.`))return;
+ if(id===versions.active){const other=versions.list.find(x=>x.id!==id);pickVersion(other.id);}
+ versions.list=versions.list.filter(x=>x.id!==id);verLbl();renderPanel();saveSoon();toastMsg('Version deleted');}
+function exportVersions(){if(!doc)return;ensureVersions();storeActive();
+ const out={app:'ssplitly-cv-versions',v:1,versions:versions.list.map(x=>{let d=null;try{d=JSON.parse(x.doc);}catch{}return {name:x.name,title:x.title||'',doc:d};}),
+  portfolio:{title:formVal('portfolioHeadline'),about:formVal('portfolioAbout')}};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='ssplitly-cv-versions.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+function importVersions(file){if(!doc)return;const rd=new FileReader();rd.onload=()=>{let data=null;try{data=JSON.parse(String(rd.result||''));}catch{}
+ const items=Array.isArray(data?.versions)?data.versions:null;if(!items){toastMsg('This is not a CV versions file');return;}
+ ensureVersions();storeActive();let first=null,count=0;
+ items.forEach(it=>{const src=it?.doc||it||{};const secs=Array.isArray(src.sections)?src.sections:[];if(!secs.length)return;
+  const d=normDoc({style:src.style||clone(doc.style),header:src.header||clone(doc.header),sections:secs});if(!d.sections.length)return;
+  const id='v'+uid();versions.list.push({id,name:uniqName(it.name),title:String(it.title||'').slice(0,160),doc:JSON.stringify(d)});count++;if(!first)first=id;});
+ const pf=data.portfolio||{};if(typeof pf.title==='string'&&pf.title.trim())setForm('portfolioHeadline',pf.title.trim());if(typeof pf.about==='string'&&pf.about.trim())setForm('portfolioAbout',pf.about.trim());
+ if(!count){toastMsg('No CV versions found in this file');return;}
+ pickVersion(first);verLbl();renderPanel();saveSoon();toastMsg(`${count} CV version${count>1?'s':''} imported`);};
+ rd.readAsText(file);}
+function versionsPanelHTML(){const L=versions?versions.list:[];const act=versions?.active;
+ return `<p class="hint">Keep a separate CV for each kind of job — e.g. BIM Modeller, 3D Visualizer, HSE. Tap a version to switch; your current CV is saved first.</p>`
+ +(L.length?`<div class="cvs-list cvs-vers">${L.map(v=>`<div class="cvs-ver"><button data-verpick="${v.id}" class="${v.id===act?'on':''}"><i class="fas ${v.id===act?'fa-circle-check':'fa-file-lines'}"></i><span>${esc(v.name)}${v.id===act?' <em>· editing</em>':''}<small>${esc(v.title||'No title yet')}</small></span></button><button class="cvs-ver-act" data-verren="${v.id}" title="Rename" aria-label="Rename ${esc(v.name)}"><i class="fas fa-pen"></i></button>${L.length>1?`<button class="cvs-ver-act" data-verdel="${v.id}" title="Delete" aria-label="Delete ${esc(v.name)}"><i class="fas fa-trash"></i></button>`:''}</div>`).join('')}</div>`
+  :`<p class="hint"><b>You have one CV right now.</b> Add a version to make a second CV for a different job.</p>`)
+ +`<div class="cvs-ver-new"><input id="cvsVerName" maxlength="40" placeholder="New version name, e.g. HSE Officer"><button data-veradd><i class="fas fa-plus"></i> Add</button></div><p class="hint">A new version starts as a copy of the CV you are on. Your portfolio title & about are set separately in the Portfolio tab.</p>`
+ +`<div class="cvs-ver-io"><button data-verimp><i class="fas fa-file-import"></i> Import file</button><button data-verexp><i class="fas fa-file-export"></i> Export backup</button></div>`;}
+
 /* ---------- studio UI ---------- */
 const studio=document.createElement('div');studio.id='cvStudio';
 studio.innerHTML=`<div class="cvs-top"><button class="cvs-pill" id="cvsBack"><i class="fas fa-arrow-left"></i> Back</button>
 <div class="cvs-tabs"><button class="on" data-tab="cv">CV</button><button data-tab="cover">Cover</button><button data-tab="portfolio">Portfolio</button></div>
-<span class="cvs-sp cvs-only-d"></span><span class="cvs-save" id="cvsSave">All changes saved</span>
+<span class="cvs-sp cvs-only-d"></span><button class="cvs-pill" id="cvsVerBtn" data-panel="versions" title="CV versions"><i class="fas fa-layer-group"></i> <span id="cvsVerLbl">Versions</span></button><span class="cvs-save" id="cvsSave">All changes saved</span>
 <button class="cvs-pill dl" id="cvsPDF"><i class="fas fa-download"></i> Download</button>
 <button class="cvs-pill" id="cvsTheme"><i class="fas fa-circle-half-stroke"></i> <span id="cvsThemeLbl">Day</span></button><button class="cvs-pill red" id="cvsLogout">Logout</button></div>
 <main class="cvs-canvas" id="cvsCanvas"><div id="cvsSizer"><div id="cvsPages" class="cvs-edit"></div></div></main>
-<nav class="cvs-rail" id="cvsRail" aria-label="CV tools"><button class="cvs-rail-tog" id="cvsRailTog" title="Hide tools" aria-label="Hide tools" aria-expanded="true"><i class="fas fa-chevron-left"></i></button><button data-panel="add" data-tip="Add section"><i class="fas fa-circle-plus"></i></button><button data-panel="arrange" data-tip="Rearrange"><i class="fas fa-arrow-down-up-across-line"></i></button><button data-rail="photo" data-tip="Profile photo"><i class="fas fa-user-astronaut"></i></button><button data-rail="pdf" data-tip="Download PDF"><i class="fas fa-file-arrow-down"></i></button><hr><button data-panel="analyze" data-tip="Content analyzer"><i class="fas fa-wand-magic-sparkles"></i></button><button class="score" data-panel="analyze" id="cvsScore" data-tip="CV score">0</button></nav>
+<nav class="cvs-rail" id="cvsRail" aria-label="CV tools"><button class="cvs-rail-tog" id="cvsRailTog" title="Hide tools" aria-label="Hide tools" aria-expanded="true"><i class="fas fa-chevron-left"></i></button><button data-panel="add" data-tip="Add section"><i class="fas fa-circle-plus"></i></button><button data-panel="arrange" data-tip="Rearrange"><i class="fas fa-arrow-down-up-across-line"></i></button><button data-panel="versions" data-tip="CV versions"><i class="fas fa-layer-group"></i></button><button data-rail="photo" data-tip="Profile photo"><i class="fas fa-user-astronaut"></i></button><button data-rail="pdf" data-tip="Download PDF"><i class="fas fa-file-arrow-down"></i></button><hr><button data-panel="analyze" data-tip="Content analyzer"><i class="fas fa-wand-magic-sparkles"></i></button><button class="score" data-panel="analyze" id="cvsScore" data-tip="CV score">0</button></nav>
 <section class="cvs-card" aria-label="CV settings"><div class="cvs-card-head"><span id="cvsCardTitle">Layout</span><button class="cvs-x" id="cvsCardClose" aria-label="Close"><i class="fas fa-xmark"></i></button></div><div class="cvs-panel" id="cvsPanel"></div></section>
 <div class="cvs-bottom"><button class="ur" id="cvsUndo" title="Undo"><i class="fas fa-rotate-left"></i></button><button class="ur" id="cvsRedo" title="Redo"><i class="fas fa-rotate-right"></i></button><span class="sep"></span><button data-panel="layout" title="Layout" aria-label="Layout"><i class="fas fa-table-columns"></i><span>Layout</span></button><button data-panel="fonts" title="Fonts" aria-label="Fonts"><i class="fas fa-font"></i><span>Fonts</span></button><button data-panel="themes" title="Themes" aria-label="Themes"><i class="fas fa-paintbrush"></i><span>Themes</span></button><button data-panel="prefs" title="Preferences" aria-label="Preferences"><i class="fas fa-gear"></i><span>Preferences</span></button></div>
 <div class="cvs-zoom"><button id="cvsZOut" title="Zoom out"><i class="fas fa-minus"></i></button><span id="cvsZoomVal">100%</span><button id="cvsZIn" title="Zoom in"><i class="fas fa-plus"></i></button><button id="cvsZFit" title="Fit"><i class="fas fa-expand"></i></button></div>`;
@@ -8342,6 +8415,12 @@ function applyExp(v){const order=v==='entry'?['summary','education','projects','
  const idx=doc.sections.map((x,i)=>[x,i]);const keyed=idx.filter(([x])=>order.includes(x.type));const slots=keyed.map(([,i])=>i).sort((a,b)=>a-b);const sorted=keyed.map(([x])=>x).sort((a,b)=>rank(a.type)-rank(b.type));slots.forEach((slot,k)=>{doc.sections[slot]=sorted[k];});}
 studio.addEventListener('click',e=>{
  const p=e.target.closest('[data-panel]');if(p){openPanel(p.dataset.panel);return;}
+ const vp=e.target.closest('[data-verpick]');if(vp){pickVersion(vp.dataset.verpick);return;}
+ const vr=e.target.closest('[data-verren]');if(vr){renameVersion(vr.dataset.verren);return;}
+ const vd=e.target.closest('[data-verdel]');if(vd){deleteVersion(vd.dataset.verdel);return;}
+ if(e.target.closest('[data-veradd]')){addVersion(($('cvsVerName')?.value||'').trim());return;}
+ if(e.target.closest('[data-verimp]')){verFile.click();return;}
+ if(e.target.closest('[data-verexp]')){exportVersions();return;}
  const at=e.target.closest('[data-acct]');if(at){const box=at.parentElement;const open=!box.classList.contains('open');box.parentElement.querySelectorAll('.cvs-acc').forEach(a=>a.classList.remove('open'));if(open){box.classList.add('open');openAcc[panel]=at.dataset.acct;if(panel==='fonts')box.querySelector('.cvs-fonts button.on')?.scrollIntoView({block:'nearest'});}else openAcc[panel]='';return;}
  if(e.target.closest('[data-rail="pdf"]')||e.target.closest('#cvsPDF')){exportPDF();return;}
  if(e.target.closest('[data-rail="photo"]')){$('profilePicInput')?.click();return;}
@@ -8366,6 +8445,7 @@ studio.addEventListener('click',e=>{
  const ac=e.target.closest('[data-arrc]');if(ac){const x=secById(ac.closest('[data-arr]').dataset.arr);x.col=x.col==='side'?'main':'side';changed(true);renderPanel();return;}
  const adl=e.target.closest('[data-arrd]');if(adl){deleteSection(adl.closest('[data-arr]').dataset.arr);renderPanel();return;}
 });
+studio.addEventListener('keydown',e=>{if(e.target.id==='cvsVerName'&&e.key==='Enter'){e.preventDefault();addVersion(e.target.value.trim());}});
 studio.addEventListener('input',e=>{const t=e.target;if(t.matches('#cvsPanel input[type=range][data-st]')){doc.style[t.dataset.st]=+t.value;const o=t.parentElement.querySelector('output');if(o)o.textContent=t.value+({size:'pt',gap:'mm',margin:'mm',psize:'mm'}[t.dataset.st]||'');clearTimeout(t._r);t._r=setTimeout(()=>changed(true),120);}
  if(t.matches('#cvsPanel input[type=color]')){doc.style[t.dataset.st]=t.value;clearTimeout(t._r);t._r=setTimeout(()=>changed(true),120);}});
 studio.addEventListener('change',e=>{const t=e.target;
@@ -8422,9 +8502,9 @@ const origTab=applyBuilderTab;applyBuilderTab=function(...a){const r=origTab.app
 
 /* ---------- persistence hooks ---------- */
 function hook(){const fb=window.__firebase;if(!fb||fb.__cvsHooked)return;fb.__cvsHooked=true;const bs=fb.set,bg=fb.get;
- fb.set=function(ref,val,...rest){if(ref?.key==='builderData'&&val&&typeof val==='object'&&'fullName' in val){const j=doc?JSON.stringify(doc):snapJSON;if(j)val={...val,cvStudioJSON:j};}return bs.call(this,ref,val,...rest);};
- fb.get=async function(ref,...rest){const r=await bg.call(this,ref,...rest);try{if(ref?.key==='builderData'&&ref.parent?.key===getCurrentSerial()){const v=r.exists()?r.val():null;snapJSON=v?.cvStudioJSON||null;snapEnh=v?.cvEnhancements||null;}}catch{}return r;};}
-const oLoad=loadFromFirebase;loadFromFirebase=async function(...a){hook();doc=null;snapJSON=null;snapEnh=null;const r=await oLoad.apply(this,a);if(r){hydrate(snapJSON,snapEnh);}return r;};
+ fb.set=function(ref,val,...rest){if(ref?.key==='builderData'&&val&&typeof val==='object'&&'fullName' in val){const j=doc?JSON.stringify(doc):snapJSON;if(j)val={...val,cvStudioJSON:j};if(versions&&doc){storeActive();val={...val,cvVersionsJSON:JSON.stringify(versions)};}else if(snapVer)val={...val,cvVersionsJSON:snapVer};}return bs.call(this,ref,val,...rest);};
+ fb.get=async function(ref,...rest){const r=await bg.call(this,ref,...rest);try{if(ref?.key==='builderData'&&ref.parent?.key===getCurrentSerial()){const v=r.exists()?r.val():null;snapJSON=v?.cvStudioJSON||null;snapEnh=v?.cvEnhancements||null;snapVer=v?.cvVersionsJSON||null;}}catch{}return r;};}
+const oLoad=loadFromFirebase;loadFromFirebase=async function(...a){hook();doc=null;snapJSON=null;snapEnh=null;versions=null;snapVer=null;const r=await oLoad.apply(this,a);if(r){hydrate(snapJSON,snapEnh);versions=parseVer(snapVer);verLbl();}return r;};
 const oSave=saveToFirebase;saveToFirebase=function(...a){hook();return oSave.apply(this,a);};
 const oRemote=applyRemoteData;applyRemoteData=function(d,...rest){
  if(d&&on&&studio.contains(document.activeElement)&&document.activeElement.matches('[data-p]'))return;
@@ -8432,12 +8512,14 @@ const oRemote=applyRemoteData;applyRemoteData=function(d,...rest){
  const r=oRemote.call(this,d,...rest);if(own)return r;
  try{const newer=!(before&&d.lastSavedAt&&d.lastSavedAt<=before);
   if(newer&&d.cvStudioJSON&&d.cvStudioJSON!==JSON.stringify(doc)){snapJSON=d.cvStudioJSON;const keep=hist;hydrate(d.cvStudioJSON,d.cvEnhancements);if(keep.length){hist=keep;pushHist();}}
-  else if(newer&&doc&&on){syncFromForm();render();}}catch(err){console.warn('CV Studio remote sync',err);}
+   else if(newer&&doc&&on){syncFromForm();render();}
+   if(newer&&d.cvVersionsJSON&&d.cvVersionsJSON!==JSON.stringify(versions)){versions=parseVer(d.cvVersionsJSON);snapVer=d.cvVersionsJSON;verLbl();if(on&&panelOpen&&panel==='versions')renderPanel();}}catch(err){console.warn('CV Studio remote sync',err);}
  return r;};
-const oReset=resetBuilderState;resetBuilderState=function(...a){const r=oReset.apply(this,a);return r;};
+const oReset=resetBuilderState;resetBuilderState=function(...a){versions=null;snapVer=null;verLbl();const r=oReset.apply(this,a);return r;};
 ['applyCrop','removePic'].forEach(fn=>{const o=window[fn];if(typeof o!=='function')return;window[fn]=async function(...a){const r=await o.apply(this,a);if(on)render();changed(false);return r;};});
 new MutationObserver(themeLbl).observe(document.body,{attributes:true,attributeFilter:['class']});
-window.cvStudio={render:()=>{if(on)render();},get doc(){return doc;},hydrate,exportPDF,analyze:()=>doc&&analyze()};
+window.cvStudio={render:()=>{if(on)render();},get doc(){return doc;},hydrate,exportPDF,analyze:()=>doc&&analyze(),get versions(){return versions;},pickVersion};
+verLbl();
 updateMode();
 })();
 </script>
