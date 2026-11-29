@@ -8376,11 +8376,13 @@ function importVersions(file){if(!doc)return;const rd=new FileReader();rd.onload
  const items=Array.isArray(data?.versions)?data.versions:null;if(!items){toastMsg('This is not a CV versions file');return;}
  ensureVersions();storeActive();let first=null,count=0;
  items.forEach(it=>{const src=it?.doc||it||{};const secs=Array.isArray(src.sections)?src.sections:[];if(!secs.length)return;
-  const d=normDoc({style:src.style||clone(doc.style),header:src.header||clone(doc.header),sections:secs});if(!d.sections.length)return;
+  const d=normDoc({style:{...clone(doc.style),...(src.style||{})},header:src.header||clone(doc.header),sections:secs});if(!d.sections.length)return;
+  const nm=String(it.name||'').trim().slice(0,40);const same=nm&&versions.list.find(x=>x.name.toLowerCase()===nm.toLowerCase());
+  if(same){same.title=String(it.title||'').slice(0,160);same.doc=JSON.stringify(d);count++;if(!first)first=same.id;if(same.id===versions.active){versions.active=null;}return;}
   const id='v'+uid();versions.list.push({id,name:uniqName(it.name),title:String(it.title||'').slice(0,160),doc:JSON.stringify(d)});count++;if(!first)first=id;});
  const pf=data.portfolio||{};if(typeof pf.title==='string'&&pf.title.trim())setForm('portfolioHeadline',pf.title.trim());if(typeof pf.about==='string'&&pf.about.trim())setForm('portfolioAbout',pf.about.trim());
  if(!count){toastMsg('No CV versions found in this file');return;}
- pickVersion(first);verLbl();renderPanel();saveSoon();toastMsg(`${count} CV version${count>1?'s':''} imported`);};
+ if(!versions.active){versions.active=first;loadVersion(versions.list.find(x=>x.id===first));}else pickVersion(first);verLbl();renderPanel();saveSoon();toastMsg(`${count} CV version${count>1?'s':''} imported`);};
  rd.readAsText(file);}
 function versionsPanelHTML(){const L=versions?versions.list:[];const act=versions?.active;
  return `<p class="hint">Keep a separate CV for each kind of job — e.g. BIM Modeller, 3D Visualizer, HSE. Tap a version to switch; your current CV is saved first.</p>`
@@ -8393,7 +8395,7 @@ function versionsPanelHTML(){const L=versions?versions.list:[];const act=version
 const studio=document.createElement('div');studio.id='cvStudio';
 studio.innerHTML=`<div class="cvs-top"><button class="cvs-pill" id="cvsBack"><i class="fas fa-arrow-left"></i> Back</button>
 <div class="cvs-tabs"><button class="on" data-tab="cv">CV</button><button data-tab="cover">Cover</button><button data-tab="portfolio">Portfolio</button></div>
-<span class="cvs-sp cvs-only-d"></span><button class="cvs-pill" id="cvsVerBtn" data-panel="versions" title="CV versions"><i class="fas fa-layer-group"></i> <span id="cvsVerLbl">Versions</span></button><span class="cvs-save" id="cvsSave">All changes saved</span>
+<span class="cvs-sp cvs-only-d"></span><span class="cvs-save" id="cvsSave">All changes saved</span>
 <button class="cvs-pill dl" id="cvsPDF"><i class="fas fa-download"></i> Download</button>
 <button class="cvs-pill" id="cvsTheme"><i class="fas fa-circle-half-stroke"></i> <span id="cvsThemeLbl">Day</span></button><button class="cvs-pill red" id="cvsLogout">Logout</button></div>
 <main class="cvs-canvas" id="cvsCanvas"><div id="cvsSizer"><div id="cvsPages" class="cvs-edit"></div></div></main>

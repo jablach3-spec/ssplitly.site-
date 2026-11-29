@@ -1,0 +1,770 @@
+{
+ "app": "ssplitly-cv-versions",
+ "v": 2,
+ "versions": [
+  {
+   "name": "BIM / Revit Modeller",
+   "title": "BIM / Revit Modeller | Revit Automation | Construction Drawings",
+   "doc": {
+    "sections": [
+     {
+      "type": "summary",
+      "text": "Revit Modeller and architectural draftsman with 8+ years in the UAE and India on villa and commercial projects. I build accurate Revit models and construction drawings, with working knowledge of Abu Dhabi / Al Ain Municipality submissions, and I develop my own Revit add-ins to automate repetitive BIM work. Strong 3D visualization skills and an OTHM Level 6 in Health & Safety.",
+      "col": "main"
+     },
+     {
+      "type": "experience",
+      "title": "Work Experience",
+      "entries": [
+       {
+        "title": "3D Visualizer & Revit Modeller",
+        "org": "Arcal Engineering Consultant & Interior Design",
+        "location": "Al Ain, UAE",
+        "start": "2022-11",
+        "end": "",
+        "present": true,
+        "desc": "",
+        "bullets": [
+         "Build detailed Revit villa models – walls, floors, roofs, openings, cornices and arches",
+         "Prepare plans, elevations and sections from Revit for construction drawings",
+         "Working knowledge of Abu Dhabi / Al Ain Municipality villa submission drawings in Revit",
+         "BIM automation: develop my own Revit add-ins and SketchUp extensions",
+         "Produce exterior renders from the same models in 3ds Max and V-Ray"
+        ]
+       },
+       {
+        "title": "3D Visualizer & Architectural Draftsman",
+        "org": "Al Magrib Al Arab Engineering Consultant",
+        "location": "Al Ain, UAE",
+        "start": "2019-11",
+        "end": "2022-11",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Prepared villa architectural drawings and colour elevations in AutoCAD to UAE requirements",
+         "Revised layouts, site plans and sections from engineer specifications; built 3D models"
+        ]
+       },
+       {
+        "title": "Architectural Draftsman & 3D Visualizer",
+        "org": "Angus Builders",
+        "location": "Kerala, India",
+        "start": "2017-09",
+        "end": "2019-10",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Prepared plans, elevations, sections and construction details in AutoCAD",
+         "Built 3D models in SketchUp and 3ds Max and attended site visits and project meetings"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "projects",
+      "entries": [
+       {
+        "title": "BIM Bridge – Custom Revit 2024 Add-ins",
+        "org": "Personal project · AI-assisted development",
+        "location": "",
+        "start": "",
+        "end": "",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "SketchUp-to-Revit converter plus door, window, stair, façade and repeat tools for villa modelling"
+        ]
+       },
+       {
+        "title": "BB Live Link – SketchUp ↔ 3ds Max live sync",
+        "org": "Free community tool",
+        "location": "",
+        "start": "",
+        "end": "",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Changes in SketchUp appear in 3ds Max instantly – geometry, materials and textures, no exporting"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "education",
+      "entries": [
+       {
+        "title": "OTHM Level 6 Diploma in Occupational Health and Safety",
+        "org": "OTHM Qualifications",
+        "location": "",
+        "start": "2025-09",
+        "end": "2026-11",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       },
+       {
+        "title": "ITI Certificate – Draughtsman Civil",
+        "org": "VBY ITI Kalpakkanchery",
+        "location": "Kerala, India",
+        "start": "2014-08",
+        "end": "2016-08",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "software",
+      "entries": [
+       {
+        "name": "Revit",
+        "level": 4
+       },
+       {
+        "name": "AutoCAD",
+        "level": 5
+       },
+       {
+        "name": "SketchUp",
+        "level": 5
+       },
+       {
+        "name": "3ds Max",
+        "level": 5
+       },
+       {
+        "name": "V-Ray",
+        "level": 5
+       },
+       {
+        "name": "Lumion",
+        "level": 4
+       },
+       {
+        "name": "Photoshop",
+        "level": 4
+       },
+       {
+        "name": "Microsoft Office",
+        "level": 4
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "skills",
+      "entries": [
+       {
+        "name": "BIM Modelling",
+        "level": 4
+       },
+       {
+        "name": "BIM Automation",
+        "level": 4
+       },
+       {
+        "name": "Construction Drawings",
+        "level": 5
+       },
+       {
+        "name": "Municipality Drawings (Abu Dhabi)",
+        "level": 3
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "languages",
+      "entries": [
+       {
+        "name": "English",
+        "level": 4
+       },
+       {
+        "name": "Hindi",
+        "level": 4
+       },
+       {
+        "name": "Malayalam",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     }
+    ],
+    "style": {
+     "layout": "modern",
+     "gap": 3,
+     "margin": 11,
+     "line": 1.35
+    }
+   }
+  },
+  {
+   "name": "3D Visualizer",
+   "title": "3D Visualizer | Exterior Rendering | 3ds Max • V-Ray • Revit",
+   "doc": {
+    "sections": [
+     {
+      "type": "summary",
+      "text": "3D Visualizer with 8+ years creating photorealistic visuals for villas and commercial projects in the UAE and India, mainly exteriors. I model in SketchUp, Revit and 3ds Max, render in V-Ray and Lumion and finish in Photoshop. My drafting and Revit background keeps every model true to the drawings, with working knowledge of Abu Dhabi / Al Ain Municipality submissions.",
+      "col": "main"
+     },
+     {
+      "type": "experience",
+      "title": "Work Experience",
+      "entries": [
+       {
+        "title": "3D Visualizer & Revit Modeller",
+        "org": "Arcal Engineering Consultant & Interior Design",
+        "location": "Al Ain, UAE",
+        "start": "2022-11",
+        "end": "",
+        "present": true,
+        "desc": "",
+        "bullets": [
+         "Created high-end exterior renders and 3D visualizations for villa and commercial projects",
+         "Modelled buildings from plans in SketchUp, Revit and 3ds Max; produced interior views when needed",
+         "Set up lighting, materials and landscape in V-Ray; post-processed in Photoshop and After Effects",
+         "Used AI tools (Gemini, Midjourney, Kling AI) for fast concepts and presentation visuals",
+         "Working knowledge of Abu Dhabi / Al Ain Municipality villa submission drawings in Revit"
+        ]
+       },
+       {
+        "title": "3D Visualizer & Architectural Draftsman",
+        "org": "Al Magrib Al Arab Engineering Consultant",
+        "location": "Al Ain, UAE",
+        "start": "2019-11",
+        "end": "2022-11",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Produced exterior and interior visualizations in SketchUp, 3ds Max and Lumion",
+         "Created colour elevations for approvals and prepared villa drawings in AutoCAD"
+        ]
+       },
+       {
+        "title": "Architectural Draftsman & 3D Visualizer",
+        "org": "Angus Builders",
+        "location": "Kerala, India",
+        "start": "2017-09",
+        "end": "2019-10",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Built 3D models in SketchUp and 3ds Max and rendered them in V-Ray for client previews",
+         "Prepared floor plans, elevations and construction details in AutoCAD"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "projects",
+      "entries": [
+       {
+        "title": "BB Live Link – SketchUp ↔ 3ds Max live sync",
+        "org": "Free community tool",
+        "location": "",
+        "start": "",
+        "end": "",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Changes in SketchUp appear in 3ds Max instantly – geometry, materials and textures, no exporting"
+        ]
+       },
+       {
+        "title": "BIM Bridge – Custom Revit 2024 Add-ins",
+        "org": "Personal project · AI-assisted development",
+        "location": "",
+        "start": "",
+        "end": "",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "SketchUp-to-Revit converter plus door, window, stair, façade and repeat tools for villa modelling"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "education",
+      "entries": [
+       {
+        "title": "OTHM Level 6 Diploma in Occupational Health and Safety",
+        "org": "OTHM Qualifications",
+        "location": "",
+        "start": "2025-09",
+        "end": "2026-11",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       },
+       {
+        "title": "ITI Certificate – Draughtsman Civil",
+        "org": "VBY ITI Kalpakkanchery",
+        "location": "Kerala, India",
+        "start": "2014-08",
+        "end": "2016-08",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "software",
+      "entries": [
+       {
+        "name": "3ds Max",
+        "level": 5
+       },
+       {
+        "name": "V-Ray",
+        "level": 5
+       },
+       {
+        "name": "SketchUp",
+        "level": 5
+       },
+       {
+        "name": "Lumion",
+        "level": 4
+       },
+       {
+        "name": "Photoshop",
+        "level": 4
+       },
+       {
+        "name": "After Effects",
+        "level": 3
+       },
+       {
+        "name": "Revit",
+        "level": 4
+       },
+       {
+        "name": "AutoCAD",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "skills",
+      "entries": [
+       {
+        "name": "Exterior Rendering",
+        "level": 5
+       },
+       {
+        "name": "Interior Rendering",
+        "level": 4
+       },
+       {
+        "name": "Lighting & Materials",
+        "level": 5
+       },
+       {
+        "name": "AI Visualization Tools",
+        "level": 4
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "languages",
+      "entries": [
+       {
+        "name": "English",
+        "level": 4
+       },
+       {
+        "name": "Hindi",
+        "level": 4
+       },
+       {
+        "name": "Malayalam",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     }
+    ],
+    "style": {
+     "layout": "modern",
+     "gap": 3,
+     "margin": 11,
+     "line": 1.35
+    }
+   }
+  },
+  {
+   "name": "Exterior Visualizer",
+   "title": "Exterior Visualizer | Villa & Façade Rendering | 3ds Max • V-Ray • Lumion",
+   "doc": {
+    "sections": [
+     {
+      "type": "summary",
+      "text": "Exterior Visualizer with 8+ years specialising in photorealistic villa and façade renders in the UAE and India – accurate massing, cornices, arches and large glazing, day, golden-hour and night lighting, and landscape. I work from AutoCAD and Revit drawings so every render matches what will be built, with working knowledge of Abu Dhabi / Al Ain Municipality submissions.",
+      "col": "main"
+     },
+     {
+      "type": "experience",
+      "title": "Work Experience",
+      "entries": [
+       {
+        "title": "3D Visualizer & Revit Modeller",
+        "org": "Arcal Engineering Consultant & Interior Design",
+        "location": "Al Ain, UAE",
+        "start": "2022-11",
+        "end": "",
+        "present": true,
+        "desc": "",
+        "bullets": [
+         "Created photorealistic exterior renders of modern-classic and contemporary villas",
+         "Modelled detailed façades – cornices, arches, parapets and large glazing – from architectural plans",
+         "Set up daylight, golden-hour and night lighting, materials and landscape in V-Ray; finished in Photoshop",
+         "Working knowledge of Abu Dhabi / Al Ain Municipality villa submission drawings in Revit",
+         "Built my own plugins, such as a live SketchUp-to-3ds Max link, to speed up exterior work"
+        ]
+       },
+       {
+        "title": "3D Visualizer & Architectural Draftsman",
+        "org": "Al Magrib Al Arab Engineering Consultant",
+        "location": "Al Ain, UAE",
+        "start": "2019-11",
+        "end": "2022-11",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Produced exterior visualizations and colour elevations for villa approvals",
+         "Prepared architectural drawings for private villas in AutoCAD"
+        ]
+       },
+       {
+        "title": "Architectural Draftsman & 3D Visualizer",
+        "org": "Angus Builders",
+        "location": "Kerala, India",
+        "start": "2017-09",
+        "end": "2019-10",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Built exterior 3D models in SketchUp and 3ds Max and rendered them in V-Ray",
+         "Prepared plans, elevations and construction details in AutoCAD"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "projects",
+      "entries": [
+       {
+        "title": "BB Live Link – SketchUp ↔ 3ds Max live sync",
+        "org": "Free community tool",
+        "location": "",
+        "start": "",
+        "end": "",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Changes in SketchUp appear in 3ds Max instantly – geometry, materials and textures, no exporting"
+        ]
+       },
+       {
+        "title": "BIM Bridge – Custom Revit 2024 Add-ins",
+        "org": "Personal project · AI-assisted development",
+        "location": "",
+        "start": "",
+        "end": "",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "SketchUp-to-Revit converter plus door, window, stair, façade and repeat tools for villa modelling"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "education",
+      "entries": [
+       {
+        "title": "OTHM Level 6 Diploma in Occupational Health and Safety",
+        "org": "OTHM Qualifications",
+        "location": "",
+        "start": "2025-09",
+        "end": "2026-11",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       },
+       {
+        "title": "ITI Certificate – Draughtsman Civil",
+        "org": "VBY ITI Kalpakkanchery",
+        "location": "Kerala, India",
+        "start": "2014-08",
+        "end": "2016-08",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "software",
+      "entries": [
+       {
+        "name": "3ds Max",
+        "level": 5
+       },
+       {
+        "name": "V-Ray",
+        "level": 5
+       },
+       {
+        "name": "Lumion",
+        "level": 4
+       },
+       {
+        "name": "SketchUp",
+        "level": 5
+       },
+       {
+        "name": "Photoshop",
+        "level": 4
+       },
+       {
+        "name": "Revit",
+        "level": 4
+       },
+       {
+        "name": "AutoCAD",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "skills",
+      "entries": [
+       {
+        "name": "Exterior Rendering",
+        "level": 5
+       },
+       {
+        "name": "Façade Modelling",
+        "level": 5
+       },
+       {
+        "name": "Landscape & Lighting",
+        "level": 5
+       },
+       {
+        "name": "AI Visualization Tools",
+        "level": 4
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "languages",
+      "entries": [
+       {
+        "name": "English",
+        "level": 4
+       },
+       {
+        "name": "Hindi",
+        "level": 4
+       },
+       {
+        "name": "Malayalam",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     }
+    ],
+    "style": {
+     "layout": "modern",
+     "gap": 3,
+     "margin": 11,
+     "line": 1.35
+    }
+   }
+  },
+  {
+   "name": "HSE Officer (Fresher)",
+   "title": "HSE Fresher | Junior / Assistant HSE Officer | OTHM Level 6 Occupational Health & Safety",
+   "doc": {
+    "sections": [
+     {
+      "type": "summary",
+      "text": "HSE fresher with the OTHM Level 6 Diploma in Occupational Health and Safety (Nov 2026), seeking my first role as an HSE Trainee, Assistant or Junior HSE Officer in the UAE. I bring 8+ years of construction-sector experience as an architectural draftsman: I read construction drawings confidently, understand how buildings go together on site and have joined site visits and project meetings. Eager to learn and to apply risk assessment and safe systems of work from day one.",
+      "col": "main"
+     },
+     {
+      "type": "education",
+      "entries": [
+       {
+        "title": "OTHM Level 6 Diploma in Occupational Health and Safety",
+        "org": "OTHM Qualifications",
+        "location": "",
+        "start": "2025-09",
+        "end": "2026-11",
+        "present": false,
+        "desc": "Health and safety management, risk assessment, incident investigation and safety leadership",
+        "bullets": []
+       },
+       {
+        "title": "ITI Certificate – Draughtsman Civil",
+        "org": "VBY ITI Kalpakkanchery",
+        "location": "Kerala, India",
+        "start": "2014-08",
+        "end": "2016-08",
+        "present": false,
+        "desc": "",
+        "bullets": []
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "experience",
+      "title": "Construction Industry Experience",
+      "entries": [
+       {
+        "title": "3D Visualizer & Revit Modeller",
+        "org": "Arcal Engineering Consultant & Interior Design",
+        "location": "Al Ain, UAE",
+        "start": "2022-11",
+        "end": "",
+        "present": true,
+        "desc": "",
+        "bullets": [
+         "Prepare drawings and 3D models for villa and commercial projects, with a clear understanding of building construction",
+         "Work with engineers and project teams, communicating clearly across disciplines",
+         "Working knowledge of Abu Dhabi / Al Ain Municipality villa submission drawings in Revit"
+        ]
+       },
+       {
+        "title": "3D Visualizer & Architectural Draftsman",
+        "org": "Al Magrib Al Arab Engineering Consultant",
+        "location": "Al Ain, UAE",
+        "start": "2019-11",
+        "end": "2022-11",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Prepared site plans, sections and construction drawings for private villas to UAE building requirements",
+         "Revised drawings accurately based on engineer specifications"
+        ]
+       },
+       {
+        "title": "Architectural Draftsman & 3D Visualizer",
+        "org": "Angus Builders",
+        "location": "Kerala, India",
+        "start": "2017-09",
+        "end": "2019-10",
+        "present": false,
+        "desc": "",
+        "bullets": [
+         "Attended site visits and project meetings to check work matched the approved drawings",
+         "Prepared construction details for the building phase"
+        ]
+       }
+      ],
+      "col": "main"
+     },
+     {
+      "type": "skills",
+      "entries": [
+       {
+        "name": "Occupational Health & Safety",
+        "level": 4
+       },
+       {
+        "name": "Risk Assessment",
+        "level": 3
+       },
+       {
+        "name": "Incident Reporting",
+        "level": 3
+       },
+       {
+        "name": "Safety Inspections",
+        "level": 3
+       },
+       {
+        "name": "Toolbox Talks",
+        "level": 3
+       },
+       {
+        "name": "Reading Construction Drawings",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "software",
+      "entries": [
+       {
+        "name": "AutoCAD",
+        "level": 5
+       },
+       {
+        "name": "Revit",
+        "level": 4
+       },
+       {
+        "name": "Microsoft Office",
+        "level": 4
+       }
+      ],
+      "col": "side"
+     },
+     {
+      "type": "languages",
+      "entries": [
+       {
+        "name": "English",
+        "level": 4
+       },
+       {
+        "name": "Hindi",
+        "level": 4
+       },
+       {
+        "name": "Malayalam",
+        "level": 5
+       }
+      ],
+      "col": "side"
+     }
+    ],
+    "style": {
+     "layout": "modern",
+     "gap": 3,
+     "margin": 11,
+     "line": 1.35
+    }
+   }
+  }
+ ],
+ "portfolio": {
+  "title": "3D Visualizer · BIM / Revit Modeller · Revit Automation",
+  "about": "I'm Salih, an architectural 3D visualizer and Revit modeller based in Al Ain, UAE, with 8+ years of experience in the UAE and India. I create photorealistic exterior renders – mainly modern-classic villas – and build accurate Revit models and construction drawings, with working knowledge of Abu Dhabi / Al Ain Municipality submissions. I also design my own Revit, SketchUp and 3ds Max plugins with AI-assisted coding to automate repetitive work. I recently completed the OTHM Level 6 Diploma in Occupational Health and Safety, adding a site-safety view to everything I design."
+ }
+}
